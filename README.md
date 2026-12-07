@@ -31,6 +31,10 @@ After changing `data.js`, regenerate pages and images: `python3 tools/build_shar
 
 `https://esouzasp.github.io/executive-portifolio/cases/` lists every visible case (title, company, area, key result, STAR, tags, URL) with copy buttons per case and "Copy all" in Markdown. Source: `tools/cases_index.html` (copied by `tools/build_share.py`); content comes from `data.js`.
 
+## PDF download
+
+The "Download PDF" button (top right) serves `pdf/Everton-Teixeira-de-Souza-Portfolio-{EN,PT,ES}.pdf`: the whole site with every case open (summary, STAR, tags, link). Regenerate after content changes with `python3 tools/build_pdf.py` (Playwright + Chrome; renders `/?print=1&lang=..`).
+
 ## Visit counter
 
 `/counter/` shows visits (Supabase project `planus`, schema `portfolio`). Browsers on the exclusion list are not counted.

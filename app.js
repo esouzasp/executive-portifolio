@@ -3,7 +3,8 @@
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var qLang = (/[?&]lang=(en|pt|es)\b/.exec(location.search) || [])[1];
-  var state = { modal: null, rowOpen: null, lang: qLang || store.get('lang') || 'en', area: 'all', co: 'all', vf: 'cards', vm: 'list', group: false };
+  var state = { modal: null, rowOpen: null, lang: qLang || store.get('lang') || 'en', area: 'all', co: 'all', vf: 'cards', vm: 'list', group: false, print: /[?&]print=1\b/.test(location.search) };
+  if (state.print) document.documentElement.classList.add('printmode');
 
   var FLAG_BR = '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009C3B"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7Z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.2" fill="#002776"/><path d="M6.9 6.4c2-.5 4.4-.2 6.1.9" stroke="#fff" stroke-width=".6" fill="none"/></svg>';
   var LINK_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
@@ -109,7 +110,23 @@
     }
     return '<div class="cases">' + list.map(card).join('') + '</div>';
   }
+  // print/PDF: every case open with its full description
+  function printCase(x) {
+    var c = x.c, t = CT(c);
+    return '<article class="pcase"><p class="meta">' + (c.featured ? STAR : '') + '<span class="area">' + esc(L(D.areas[c.a])) + '</span> | ' + esc(O(c)) + (c.y ? ' · ' + esc(c.y) : '') + '</p>' +
+      '<h3>' + esc(t.t) + '</h3>' + (t.m ? '<p class="pmetric"><strong>' + esc(t.m) + '</strong> ' + esc(t.ml) + '</p>' : '') +
+      '<p class="tip-sum">' + esc(t.s) + '</p>' + starBlock(t) +
+      '<p class="tags modal-tags">' + t.tg.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join('') + '</p>' +
+      '<p class="plink"><a href="' + esc(shareUrl(c)) + '">' + esc(shareUrl(c)) + '</a></p></article>';
+  }
+  function printCases(vis) {
+    var feat = vis.filter(function (x) { return x.c.featured; }).sort(function (a, b) { return a.c.featured - b.c.featured; });
+    var more = vis.filter(function (x) { return !x.c.featured; });
+    return '<h3 class="subhead psub">' + STAR + L(T.featured) + '</h3>' + feat.map(printCase).join('') +
+      '<h3 class="subhead psub">' + L(T.more) + '</h3>' + more.map(printCase).join('');
+  }
   function casesBlock(vis) {
+    if (state.print) return printCases(vis);
     if (state.group) return '<div class="subrow"><h3 class="subhead">' + L(BY_CO) + '</h3>' + viewToggle('vm') + '</div>' + byCompany(vis);
     if (state.area !== 'all' || state.co !== 'all') return '<div class="subrow"><span></span>' + viewToggle('vm') + '</div>' + grid(vis, state.vm);
     var feat = vis.filter(function (x) { return x.c.featured; }).sort(function (a, b) { return a.c.featured - b.c.featured; });
@@ -117,10 +134,13 @@
     return '<div class="subrow"><h3 class="subhead">' + STAR + L(T.featured) + '</h3>' + viewToggle('vf') + '</div>' + grid(feat, state.vf) +
       '<div class="subrow"><h3 class="subhead">' + L(T.more) + '</h3>' + viewToggle('vm') + '</div>' + grid(more, state.vm);
   }
+  var PDF_LABEL = { en: 'Download PDF', pt: 'Baixar PDF', es: 'Descargar PDF' };
+  function pdfHref() { return 'pdf/Everton-Teixeira-de-Souza-Portfolio-' + state.lang.toUpperCase() + '.pdf'; }
+  var PDF_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
   function header(home) {
     var n = L(T.nav), base = home ? '' : '#';
     return '<header class="top"><div class="wrap bar">' +
-      (home ? '<nav class="nav" aria-label="Main"><a href="#journey">' + L(T.navJ) + '</a><a href="#overview">' + n[0] + '</a><a href="#solutions">' + n[1] + '</a><a href="#stack">' + n[2] + '</a><a href="#portfolio">' + n[3] + '</a><a href="#contact">' + n[4] + '</a></nav>'
+      (home ? '<nav class="nav" aria-label="Main"><a href="#journey">' + L(T.navJ) + '</a><a href="#overview">' + n[0] + '</a><a href="#solutions">' + n[1] + '</a><a href="#stack">' + n[2] + '</a><a href="#portfolio">' + n[3] + '</a><a href="#contact">' + n[4] + '</a></nav><a class="pdf-btn" href="' + pdfHref() + '" download data-pdf>' + PDF_ICON + L(PDF_LABEL) + '</a>'
             : '<a class="backlink" href="#portfolio" data-back>← ' + L(T.back) + '</a>') + '</div></header>';
   }
   function masthead(home, eyebrow, title, width) {
@@ -177,7 +197,7 @@
       '<p class="fkey"><span class="k-a"></span>' + L(T.byArea) + '<span class="k-c"></span>' + L(T.byCo) + '</p></div>' +
       casesBlock(vis) + '</div></section>';
     h += footer();
-    h += modal();
+    if (!state.print) h += modal();
     return h;
   }
 
