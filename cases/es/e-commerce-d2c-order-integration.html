@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integración de Pedidos D2C del E-commerce — Everton Teixeira de Souza</title>
-<meta name="description" content="Lideró un esfuerzo entre áreas que integró los pedidos D2C con SCM y TMS, reduciendo en 90% los errores de estado.">
+<meta name="description" content="Corrigió las causas raíz de los errores de estado de pedidos D2C entre marketplaces, SAP, TMS y última milla: los errores cayeron 90% y se liberaron R$ 60 millones en cuentas por cobrar retenidas por el intermediario de pagos en 3 meses.">
 <link rel="canonical" href="https://esouzasp.github.io/executive-portifolio/cases/es/e-commerce-d2c-order-integration.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Everton Teixeira de Souza — Portafolio Ejecutivo de Transformación">
 <meta property="og:title" content="Integración de Pedidos D2C del E-commerce">
-<meta property="og:description" content="Lideró un esfuerzo entre áreas que integró los pedidos D2C con SCM y TMS, reduciendo en 90% los errores de estado.">
+<meta property="og:description" content="Corrigió las causas raíz de los errores de estado de pedidos D2C entre marketplaces, SAP, TMS y última milla: los errores cayeron 90% y se liberaron R$ 60 millones en cuentas por cobrar retenidas por el intermediario de pagos en 3 meses.">
 <meta property="og:url" content="https://esouzasp.github.io/executive-portifolio/cases/es/e-commerce-d2c-order-integration.html">
 <meta property="og:image" content="https://esouzasp.github.io/executive-portifolio/images/cases/es/e-commerce-d2c-order-integration.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Integración de Pedidos D2C del E-commerce">
-<meta name="twitter:description" content="Lideró un esfuerzo entre áreas que integró los pedidos D2C con SCM y TMS, reduciendo en 90% los errores de estado.">
+<meta name="twitter:description" content="Corrigió las causas raíz de los errores de estado de pedidos D2C entre marketplaces, SAP, TMS y última milla: los errores cayeron 90% y se liberaron R$ 60 millones en cuentas por cobrar retenidas por el intermediario de pagos en 3 meses.">
 <meta name="twitter:image" content="https://esouzasp.github.io/executive-portifolio/images/cases/es/e-commerce-d2c-order-integration.png">
 <meta name="author" content="Everton Teixeira de Souza">
 <script>try{sessionStorage.setItem("pf_src","share:"+(document.referrer?new URL(document.referrer).hostname:"direct"))}catch(e){}location.replace("../../?lang=es#e-commerce-d2c-order-integration");</script>
@@ -37,13 +37,13 @@ a.btn{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:8px;b
 <main>
 <p class="eb">E-commerce y Omnicanalidad · Samsung</p>
 <h1>Integración de Pedidos D2C del E-commerce</h1>
-<p>Lideró un esfuerzo entre áreas que integró los pedidos D2C con SCM y TMS, reduciendo en 90% los errores de estado.</p>
-<p class="m">−90%<span>errores de estado de pedidos</span></p>
+<p>Corrigió las causas raíz de los errores de estado de pedidos D2C entre marketplaces, SAP, TMS y última milla: los errores cayeron 90% y se liberaron R$ 60 millones en cuentas por cobrar retenidas por el intermediario de pagos en 3 meses.</p>
+<p class="m">R$ 60 M<span>en cuentas por cobrar liberadas</span></p>
 <dl>
-<dt>Situación</dt><dd>En 2023, la operación D2C de Samsung manejaba cerca de 40 mil pedidos al día a través de su eStore y de marketplaces como Mercado Libre, Amazon, Fast Shop y Magazine Luiza, pasando por SAP, el TMS y la última milla.</dd>
-<dt>Tarea</dt><dd>El D2C no estaba integrado con SCM y TMS. Los errores de estado de pedidos se concentraban en la entrada de los marketplaces, donde llegaron al 90%, afectando la experiencia del cliente.</dd>
-<dt>Acción</dt><dd>Como Manager de Supply Chain Projects &amp; Data Analytics, haciendo de puente entre los requisitos del negocio y los equipos de datos y desarrollo, lideró un grupo multiárea — ingeniería de datos, TMS, SAP y e-commerce — en el rediseño de la integración de pedidos entre SAP, Cello TMS, el e-commerce VTEX y los marketplaces, apoyado por un monitoreo de punta a punta.</dd>
-<dt>Resultado</dt><dd><ul><li>Reducción del 90% en los errores de estado de pedidos de punta a punta en los marketplaces</li><li>Integración de pedidos rediseñada entre SAP, TMS, VTEX y marketplaces</li><li>Operación D2C más estable entre e-commerce y última milla</li></ul></dd>
+<dt>Situación</dt><dd>En 2023, la operación D2C de Samsung manejaba cerca de 40 mil pedidos por día a través de su eStore y de marketplaces como Mercado Livre, Amazon, Fast Shop y Magazine Luiza, pasando por SAP, TMS y la última milla.</dd>
+<dt>Tarea</dt><dd>Como Manager de Supply Chain Projects &amp; Data Analytics, responsable de la integridad del estado de los pedidos de punta a punta. Los pedidos cuyo estado no se cerraba no eran liquidados por el intermediario de pagos, acumulando cuentas por cobrar, y los clientes podían pedir reembolso de pedidos ya recibidos.</dd>
+<dt>Acción</dt><dd>Lideró un grupo multiárea — ingeniería de datos, TMS, SAP y e-commerce — para encontrar y corregir las causas raíz. Implementó un hub de integración de marketplaces, montó el monitoreo de punta a punta con ElasticSearch (logs, métricas y tracing) e hizo análisis de causa raíz en SAP HANA cruzando datos de VTEX, SAP, TMS y última milla. Corrigió las causas encontradas, como campos de fecha mapeados incorrectamente entre integraciones, y rediseñó la integración de gestión de pedidos entre SAP, TMS, VTEX y marketplaces.</dd>
+<dt>Resultado</dt><dd><ul><li>90% menos pedidos con errores de integración, comparando los períodos antes y después de la corrección</li><li>R$ 60 millones en cuentas por cobrar retenidas por el intermediario de pagos liberados en los 3 meses siguientes</li><li>Menos solicitudes indebidas de reembolso de clientes que ya habían recibido el producto mientras el estado seguía pendiente</li><li>Monitoreo de punta a punta que muestra dónde falla el pedido entre SAP, TMS, VTEX y marketplaces</li></ul></dd>
 </dl>
 <a class="btn" href="../../?lang=es#e-commerce-d2c-order-integration">Abrir en el portafolio</a>
 </main>

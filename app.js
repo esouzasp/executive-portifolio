@@ -163,7 +163,7 @@
       '<div class="ctas"><a class="btn primary" href="#portfolio">' + L(T.cta)[0] + '</a>' +
       '<a class="btn ghost" href="https://github.com/esouzasp" target="_blank" rel="noopener">' + GH_ICON + L(T.repo) + '</a>' +
       '<a class="btn ghost" href="#contact">' + L(T.cta)[1] + '</a></div>' +
-      '<div class="stats">' + ['20+', '10+', '20+', '100+'].map(function (v, k) { return '<div><strong>' + v + '</strong><span>' + L(T.stats)[k] + '</span></div>'; }).join('') + '</div></div></section>';
+      '<div class="stats">' + ['20+', '10+', '20', '100+'].map(function (v, k) { return '<div><strong>' + v + '</strong><span>' + L(T.stats)[k] + '</span></div>'; }).join('') + '</div></div></section>';
 
     var JT = L(T.jTypes), JK = { p: 0, l: 1, t: 2 };
     h += '<section id="journey" class="block first"><div class="wrap"><div class="head"><p class="eyebrow">' + L(T.sJ)[0] + '</p><h2>' + L(T.sJ)[1] + '</h2></div>' +

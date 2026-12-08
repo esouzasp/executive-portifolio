@@ -11,10 +11,11 @@ To publish one again, remove `hidden: true` from its entry in `data.js`.
 | 17 | PLM Data Ingestion Architecture | Enterprise Data Platforms | Riachuelo |  |
 | 22 | Invoice Registration Failures | Supply Chain & Planning | Riachuelo |  |
 | 26 | Databricks Enablement Workshops | Enterprise Data Platforms | Riachuelo |  |
-| 27 | AI Domain Agents for Retail Operations | AI & Decision Intelligence | Riachuelo | ★ 8 |
+| 27 | AI Domain Agents for Retail Operations | AI & Decision Intelligence | Riachuelo |  |
 | 29 | Analytics & BI as-a-Service | Governance & Operating Model | Riachuelo |  |
 | 30 | Commercial Data Redesign — OTB Share | Enterprise Data Platforms | Riachuelo |  |
 | 35 | Partner Contracts & Performance Management | Governance & Operating Model | Riachuelo |  |
 | 36 | SAP Enhancements for Supply Chain | Supply Chain & Planning | Riachuelo |  |
+| 40 | End-to-End Order Monitoring with ElasticSearch | E-commerce & Omnichannel | Samsung |  |
 
-_11 hidden of 76 cases._
+_12 hidden of 76 cases._

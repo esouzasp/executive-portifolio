@@ -149,6 +149,14 @@ def main():
         if os.path.isdir(p): shutil.rmtree(p)
     os.makedirs(os.path.join(ROOT, "cases"), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, "tools", "cases_index.html"), os.path.join(ROOT, "cases", "index.html"))  # /cases listing page
+    # old share links that now point to another case (merged cases)
+    REDIRECTS = {"end-to-end-order-monitoring-with-elasticsearch": "e-commerce-d2c-order-integration"}
+    for old, new in REDIRECTS.items():
+        for L in LANGS:
+            d = os.path.join(ROOT, "cases", "" if L == "en" else L)
+            os.makedirs(d, exist_ok=True)
+            with open(os.path.join(d, old + ".html"), "w", encoding="utf-8") as fh:
+                fh.write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="%s.html"><meta http-equiv="refresh" content="0; url=%s.html"><script>location.replace("%s.html")</script>' % (new, new, new))
     ui = D["ui"]
     for L in LANGS:
         site = tr(ui["eyebrow"], L)
