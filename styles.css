@@ -300,3 +300,8 @@ footer.contact p { margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: va
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (max-width: 760px) { .top .bar { justify-content: space-between; } .pdf-btn { min-height: 28px; padding: 0 10px; font-size: 12px; } }
+/* desktop: wide modal with the same size for every case, so the whole case fits in one view */
+@media (min-width: 1000px) {
+  .modal { max-width: none; width: min(1180px, 94vw); height: min(730px, 92vh); max-height: 92vh; padding: 28px 36px 26px; display: flex; flex-direction: column; }
+  .modal > .share { margin-top: auto; }
+}

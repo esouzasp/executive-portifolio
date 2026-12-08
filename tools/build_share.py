@@ -150,7 +150,11 @@ def main():
     os.makedirs(os.path.join(ROOT, "cases"), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, "tools", "cases_index.html"), os.path.join(ROOT, "cases", "index.html"))  # /cases listing page
     # old share links that now point to another case (merged cases)
-    REDIRECTS = {"end-to-end-order-monitoring-with-elasticsearch": "e-commerce-d2c-order-integration"}
+    REDIRECTS = {"end-to-end-order-monitoring-with-elasticsearch": "e-commerce-d2c-order-integration",
+                 "financial-data-lake-and-reconciliation": "e-commerce-d2c-order-integration",
+                 "marketplace-data-hub": "e-commerce-d2c-order-integration",
+                 "it-product-management-for-supply-chain": "supply-chain-digital-roadmap",
+                 "smartcapacity-rough-cut-capacity-planning": "factory-capacity-and-master-planning-optimizer"}
     for old, new in REDIRECTS.items():
         for L in LANGS:
             d = os.path.join(ROOT, "cases", "" if L == "en" else L)
