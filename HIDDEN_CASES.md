@@ -18,8 +18,8 @@ To publish one again, remove `hidden: true` from its entry in `data.js`.
 | 30 | Commercial Data Redesign — OTB Share | Enterprise Data Platforms | Riachuelo |  |
 | 35 | Partner Contracts & Performance Management | Governance & Operating Model | Riachuelo |  |
 | 36 | SAP Enhancements for Supply Chain | Supply Chain & Planning | Riachuelo |  |
-| 39 | Marketplace Data Hub | E-commerce & Omnichannel | Samsung |  |
-| 40 | End-to-End Order Monitoring with ElasticSearch | E-commerce & Omnichannel | Samsung |  |
-| 45 | Financial Data Lake & Reconciliation | Enterprise Data Platforms | Samsung |  |
+| 39 | Marketplace Data Hub | E-commerce & Omnichannel | Samsung Electronics |  |
+| 40 | End-to-End Order Monitoring with ElasticSearch | E-commerce & Omnichannel | Samsung Electronics |  |
+| 45 | Financial Data Lake & Reconciliation | Enterprise Data Platforms | Samsung Electronics |  |
 
 _16 hidden of 76 cases._

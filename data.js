@@ -4,7 +4,7 @@
 // cases — org: text, or { en, pt, es } when it differs by language
 //   featured: 1..n = shown in Featured Cases (in this order) when no filter is applied
 //   hidden: true = kept here but not shown on the page (see HIDDEN_CASES.md)
-//   area (a): ai | sc | mo | ec | dp | go    company (co): rch | sam | pln | early
+//   area (a): ai | sc | mo | ec | dp | go    company (co): rch | sam | sds | pln | early
 //   a case without "es" falls back to English
 //   id: stable slug used in share links (cases/<id>.html and #<id>) — do not change once shared
 window.PORTFOLIO = {
@@ -18,7 +18,8 @@ window.PORTFOLIO = {
   },
   companies: {
     rch: { en: "Riachuelo", pt: "Riachuelo", es: "Riachuelo" },
-    sam: { en: "Samsung", pt: "Samsung", es: "Samsung" },
+    sam: { en: "Samsung Electronics", pt: "Samsung Electronics", es: "Samsung Electronics" },
+    sds: { en: "Samsung SDS", pt: "Samsung SDS", es: "Samsung SDS" },
     pln: { en: "Planus Tech", pt: "Planus Tech", es: "Planus Tech" },
     early: { en: "Axsis & early career", pt: "Axsis e início de carreira", es: "Axsis e inicio de carrera" }
   },
@@ -1022,7 +1023,7 @@ window.PORTFOLIO = {
         r: ["Lead time de integración reducido de 4 semanas a 2 días","R$ 600 mil/año en ABAP a medida eliminados: ningún ABAP contratado para nuevas integraciones en los 12 meses desde el piloto","El roadmap proyecta R$ 2 millones/año en tiendas, logística, industria y comercial; la extensión de supply chain ya está en ejecución y apoyó la integración de la plataforma de supply chain planning","Piloto de cerca de 50 objetos SAP convertido en patrón reutilizable para nuevos dominios de datos"],
         tg: ["SAP Datasphere","Databricks","Ingeniería de Datos","Reducción de Costos"] } },
 
-    { id: "large-volume-edi-platform-for-key-retail-accounts", a: "dp", co: "sam", org: "Samsung SDS", y: "2018", featured: 6,
+    { id: "large-volume-edi-platform-for-key-retail-accounts", a: "dp", co: "sds", org: "Samsung SDS", y: "2018", featured: 6,
       en: { t: "Large-Volume EDI Platform for Key Retail Accounts", m: "R$2M+/yr", ml: "integration service replaced",
         s: "As Product Owner, led the in-house big data EDI platform that connected sell-out and inventory data from about 20 key retail accounts and replaced an integration service costing over R$2M a year, at about 30% of that cost.",
         cx: "Samsung SDS, Samsung’s IT arm, supported Samsung’s supply chain, S&OP/IBP and CPFR processes in Brazil. Samsung needed sell-out and inventory visibility from its main Brazilian retail key accounts, exchanged electronically (EDI) in large volumes.",
@@ -1045,7 +1046,7 @@ window.PORTFOLIO = {
         r: ["Servicio de integración de más de R$ 2 millones/año reemplazado por la plataforma interna, ofrecida por Samsung SDS a cerca del 30% de ese costo","Cerca de 20 key accounts del retail conectados para sell-out e inventario","Plataforma en producción e internalizada por Samsung en 6 meses","Requisitos de cada key account implementados con soporte técnico dedicado"],
         tg: ["EDI","Big Data","Reducción de Costos","Product Owner"] } },
 
-    { id: "marketplace-data-hub", a: "ec", co: "sam", org: "Samsung", y: "2024", hidden: true,
+    { id: "marketplace-data-hub", a: "ec", co: "sam", org: "Samsung Electronics", y: "2024", hidden: true,
       en: { t: "Marketplace Data Hub", m: "8", ml: "marketplaces integrated",
         s: "Built a marketplace data hub integrating Amazon, Magalu, Mercado Livre, Inter, Fast Shop, Carrefour, Leroy Merlin and KaBuM.",
         cx: "Samsung's e-commerce operation in Brazil covers B2C, D2C and O2O through its own eStore and the main marketplaces, with logistics in the middle and last mile.",
@@ -1068,7 +1069,7 @@ window.PORTFOLIO = {
         r: ["8 marketplaces integrados en un único hub, con actualización cada hora","Equipo de supply chain usándolo para identificar errores y seguir el estado de los pedidos a lo largo de la cadena","Insumo para la control tower de supply chain de punta a punta"],
         tg: ["Marketplaces","E-commerce","Hub de Datos"] } },
 
-    { id: "end-to-end-order-monitoring-with-elasticsearch", a: "ec", co: "sam", org: "Samsung", y: "2024", hidden: true,
+    { id: "end-to-end-order-monitoring-with-elasticsearch", a: "ec", co: "sam", org: "Samsung Electronics", y: "2024", hidden: true,
       en: { t: "End-to-End Order Monitoring with ElasticSearch", m: "", ml: "",
         s: "End-to-end order management monitoring with ElasticSearch logs, metrics and tracing.",
         cx: "Orders flow across SAP, Cello TMS, the VTEX e-commerce and the marketplaces, with teams and stakeholders in Brazil and Korea.",
@@ -1091,7 +1092,7 @@ window.PORTFOLIO = {
         r: ["Detección más rápida de fallas de integración","Fallas rastreables entre SAP, TMS, VTEX y marketplaces, ayudando a los equipos a resolverlas","Visibilidad de punta a punta del flujo de pedidos"],
         tg: ["Observabilidad","ElasticSearch","OMS"] } },
 
-    { id: "scm-portal-order-tracking", a: "ec", co: "sam", org: "Samsung", y: "",
+    { id: "scm-portal-order-tracking", a: "ec", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "SCM Portal — Order Tracking", m: "LatAm", ml: "rollout",
         s: "SCM portal for order management tracking, rolled out to Latin America.",
         cx: "A data-driven, end-to-end supply chain control tower was one of the strategic drivers of the role, connecting e-commerce and operations.",
@@ -1114,7 +1115,7 @@ window.PORTFOLIO = {
         r: ["Portal de seguimiento de pedidos en uso por la operación","Extendido a América Latina","Parte de la visibilidad de la control tower de punta a punta"],
         tg: ["Seguimiento","Portal","SCM"] } },
 
-    { id: "logistics-cost-data-lakehouse", a: "sc", co: "sam", org: "Samsung", y: "",
+    { id: "logistics-cost-data-lakehouse", a: "sc", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "Logistics Cost Data Lakehouse", m: "", ml: "",
         s: "Logistics cost lakehouse enabling better freight analytics and simulations.",
         cx: "Freight is one of the main cost drivers of e-commerce and last-mile operations, across many carriers and hubs.",
@@ -1137,7 +1138,7 @@ window.PORTFOLIO = {
         r: ["Analytics de costo de flete en un único lakehouse","Simulaciones de flete para apoyar decisiones logísticas","Datos de costos que alimentan la gestión del desempeño de transportistas"],
         tg: ["Lakehouse","Flete","Logística"] } },
 
-    { id: "data-ingestion-for-100-new-sources", a: "dp", co: "sam", org: "Samsung", y: "",
+    { id: "data-ingestion-for-100-new-sources", a: "dp", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "Data Ingestion for 100+ New Sources", m: "100+", ml: "new data sources",
         s: "Ingestion pipelines for 100+ new data sources into SAP HANA using Pentaho, Talend and T-SQL.",
         cx: "Supply chain, e-commerce and logistics analytics needed data from many new sources to build the end-to-end view.",
@@ -1160,7 +1161,7 @@ window.PORTFOLIO = {
         r: ["Más de 100 nuevas fuentes de datos ingeridas en SAP HANA","Numerosos data marts y reportes descriptivos y predictivos","Base de datos para la control tower y el analytics de e-commerce"],
         tg: ["Ingesta","SAP HANA","Pentaho"] } },
 
-    { id: "unified-data-warehouse-with-rpa-ftp-and-apis", a: "dp", co: "sam", org: "Samsung", y: "",
+    { id: "unified-data-warehouse-with-rpa-ftp-and-apis", a: "dp", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "Unified Data Warehouse with RPA, FTP & APIs", m: "", ml: "",
         s: "Unified data warehouse fed by RPAs, FTP and APIs.",
         cx: "Operational data came from systems and partners with very different access methods, including some with no direct integration available.",
@@ -1183,7 +1184,7 @@ window.PORTFOLIO = {
         r: ["Data warehouse único que consolida fuentes vía RPA, FTP y APIs","Fuentes sin integración nativa disponibles para analytics","Menos extracciones manuales"],
         tg: ["Data Warehouse","RPA","APIs"] } },
 
-    { id: "financial-data-lake-and-reconciliation", a: "dp", co: "sam", org: "Samsung", y: "", hidden: true,
+    { id: "financial-data-lake-and-reconciliation", a: "dp", co: "sam", org: "Samsung Electronics", y: "", hidden: true,
       en: { t: "Financial Data Lake & Reconciliation", m: "~60M", ml: "reconciliation mitigated",
         s: "Built the data ingestion and model that took financial reconciliation out of Excel.",
         cx: "D2C operations between e-commerce and last mile generated high volumes of financial transactions across systems that had to be reconciled.",
@@ -1206,7 +1207,7 @@ window.PORTFOLIO = {
         r: ["~60M en conciliación financiera mitigada, estabilizando la operación D2C entre e-commerce y última milla","5M de registros de movimientos en la base de BI","Partidas abiertas reducidas de 20K (60M) a cerca de 5K"],
         tg: ["Data Lake","Finanzas","BI"] } },
 
-    { id: "e-commerce-data-lake-redesign", a: "dp", co: "sam", org: "Samsung", y: "",
+    { id: "e-commerce-data-lake-redesign", a: "dp", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "E-commerce Data Lake Redesign", m: "", ml: "",
         s: "Redesigned the e-commerce data lake with batch and streaming data, enabling a centralized control tower.",
         cx: "E-commerce operations depend on integrated commercial, supply and logistics data to build a customer journey that connects e-commerce and operations.",
@@ -1229,7 +1230,7 @@ window.PORTFOLIO = {
         r: ["Data lake entregado con datos batch y streaming","Pipeline del eStore rediseñado de ETL a ELT en SAP HANA","Base para el proyecto de control tower centralizada"],
         tg: ["Data Lake","Streaming","E-commerce"] } },
 
-    { id: "e-commerce-d2c-order-integration", a: "ec", co: "sam", org: "Samsung", y: "2023", featured: 3,
+    { id: "e-commerce-d2c-order-integration", a: "ec", co: "sam", org: "Samsung Electronics", y: "2023", featured: 3,
       en: { t: "E-commerce D2C Order Integration", m: "R$60M", ml: "in blocked receivables released",
         s: "Fixed the root causes of D2C order status errors across marketplaces, SAP, TMS and last mile: errors fell 90%, open reconciliation items dropped from 20K to about 5K, and R$60M in receivables blocked at the payment service provider were released within 3 months.",
         cx: "In 2023, Samsung’s D2C operation handled around 40K orders a day through its eStore and marketplaces such as Mercado Livre, Amazon, Fast Shop and Magazine Luiza, flowing through SAP, TMS and the last mile.",
@@ -1252,7 +1253,7 @@ window.PORTFOLIO = {
         r: ["90% menos pedidos con errores de integración, comparando los períodos antes y después de la corrección","Partidas abiertas de conciliación reducidas de 20 mil a cerca de 5 mil; R$ 60 millones en cuentas por cobrar retenidas por el intermediario de pagos liberados en los 3 meses siguientes","Menos solicitudes indebidas de reembolso de clientes que ya habían recibido el producto mientras el estado seguía pendiente","8 marketplaces en un hub de datos actualizado cada hora y monitoreo de punta a punta que muestra dónde falla el pedido"],
         tg: ["D2C","Integración","Marketplaces","Conciliación","ElasticSearch"] } },
 
-    { id: "refrigerator-returns-root-cause", a: "mo", co: "sam", org: "Samsung", y: "",
+    { id: "refrigerator-returns-root-cause", a: "mo", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "Refrigerator Returns Root Cause", m: "", ml: "",
         s: "Traced a sudden spike in refrigerator returns to a procedure change at the Mexico plant using CRM data.",
         cx: "Returns hit cost, customer experience and brand. Refrigerator returns were tracked as part of last-mile carrier performance management.",
@@ -1275,7 +1276,7 @@ window.PORTFOLIO = {
         r: ["Los datos de CRM revelaron un defecto recurrente (agujero) en la parte superior de los equipos","Causa raíz vinculada a un cambio de procedimiento en la planta de México","Problema llevado de la logística a la manufactura con evidencia en datos"],
         tg: ["Causa Raíz","Calidad","CRM"] } },
 
-    { id: "last-mile-delay-prediction", a: "ai", co: "sam", org: "Samsung", y: "2024", featured: 7,
+    { id: "last-mile-delay-prediction", a: "ai", co: "sam", org: "Samsung Electronics", y: "2024", featured: 7,
       en: { t: "Last-Mile Delay Prediction", m: "−15%", ml: "delays avoided (pilot, 5 carriers)",
         s: "Led a multi-hub predictive model for last-mile delays across 40K orders a day: 15% of delays avoided in the pilot with 5 carriers, then taken to production with at-risk orders routed to logistics for action.",
         cx: "Last-mile performance drives customer satisfaction in e-commerce. The operation handled around 40K orders a day across multiple hubs, with a delay rate of about 4%.",
@@ -1298,7 +1299,7 @@ window.PORTFOLIO = {
         r: ["15% de los retrasos evitados en el piloto con 5 transportistas","Riesgo de retraso señalado en el primer hub, ruta por ruta, en lugar de después del plazo","En producción sobre 40 mil pedidos por día, con los pedidos en riesgo tratados en el CRM de logística junto con los transportistas"],
         tg: ["Ciencia de Datos","Predicción","Última Milla","CRM de Logística"] } },
 
-    { id: "address-not-found-analysis", a: "sc", co: "sam", org: "Samsung", y: "",
+    { id: "address-not-found-analysis", a: "sc", co: "sam", org: "Samsung Electronics", y: "",
       en: { t: "Address-Not-Found Analysis", m: "30%", ml: "carriers misreporting the reason",
         s: "Uncovered that 30% of carriers were misreporting 'address not found', giving logistics visibility to act on the real causes.",
         cx: "Failed deliveries create cost, repeated attempts and a poor customer experience. Delivery fail reasons were part of last-mile carrier performance management.",
